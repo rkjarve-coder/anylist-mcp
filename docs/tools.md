@@ -6,6 +6,8 @@ Functionality is organized into **5 domain-grouped tools**. Every domain tool ta
 { "name": "shopping", "arguments": { "action": "add_item", "name": "Milk", "quantity": 2 } }
 ```
 
+**Data freshness.** AnyList rate-limits full-account downloads, so `recipes`, `meal_plan` and `recipe_collections` reads reuse the account snapshot downloaded at connect time for up to five minutes. Writes made through this server refresh the snapshot immediately; edits made elsewhere (phone app, Home Assistant) can take up to five minutes to appear in those three tools. Shopping list items are pushed to the server live and are not affected.
+
 ---
 
 ## `health_check`
